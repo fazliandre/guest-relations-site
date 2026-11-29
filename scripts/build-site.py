@@ -3,9 +3,9 @@ OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","site")
 os.makedirs(OUT,exist_ok=True)
 SITE="https://theguestrelationssystem.com"
 
-# The Gumroad product link. Set this to the real URL once the product is
-# listed; every "Get the full pack" button on the site picks it up. While it
-# is "#" the buttons are dead, which is the one thing still outstanding.
+# The Gumroad product link. The product page is live; every "Get the full pack"
+# button on the site points here. Checkout and payout are configured in
+# Gumroad/Stripe and are not verifiable from this repo.
 BUY="https://fazli37.gumroad.com/l/Guest-relations-system"
 
 CSS = """
@@ -440,13 +440,21 @@ for slug,d in P.items():
     for m in re.finditer(r'<h2 class="reveal"><span class="step-label">(.*?)</span>(.*?)</h2>\n((?:  <p>.*?</p>\n)?)',d["body"]):
         para=re.sub(r"<[^>]+>","",m.group(3)).strip()
         steps.append({"@type":"HowToStep","name":html_lib.unescape(m.group(2)),"text":html_lib.unescape(para)})
-    schema=json.dumps({
-      "@context":"https://schema.org","@type":"HowTo","name":d["h1"],
-      "description":d["meta"],
-      "step":steps,
-      "publisher":{"@type":"Organization","name":"The Guest Relations System","url":SITE}
-    })
     img,alt=ART_IMG[slug]
+    schema=json.dumps({
+      "@context":"https://schema.org","@graph":[
+        {"@type":"HowTo","name":d["h1"],
+         "description":d["meta"],
+         "step":steps,
+         "publisher":{"@type":"Organization","name":"The Guest Relations System","url":SITE}},
+        {"@type":"Article","headline":d["h1"],
+         "description":d["meta"],
+         "image":SITE+"/"+img,
+         "mainEntityOfPage":SITE+"/"+slug+".html",
+         "author":{"@type":"Organization","name":"The Guest Relations System","url":SITE},
+         "publisher":{"@type":"Organization","name":"The Guest Relations System","url":SITE}}
+      ]
+    })
     html=HEAD.format(title=d["title"],meta=d["meta"],site=SITE,slug=slug+".html",
                      ogtype="article",schema=schema,css=CSS,
                      themecolor="#f2ede5",edge="html,body{background:#f2ede5}")
