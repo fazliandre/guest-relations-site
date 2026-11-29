@@ -428,16 +428,23 @@ P["guest-recognition"]=dict(
  cta_p="The full library includes the recognition and occasion messages in full. They are part of the 39 guest messages to adapt and send in the Guest Relations System.",
  nav="How to remember your regulars")
 
-import json
+import json, re
+import html as html_lib
 order=list(P.keys())
 for slug,d in P.items():
     others=[s for s in order if s!=slug][:3]
     rel="".join(f'    <a href="{s}.html"><h4>{P[s]["nav"]}</h4></a>\n' for s in others)
     tk="".join(f"<li>{t}</li>" for t in d["takeaway"])
+    # HowToStep entries mirror the visible h2 steps and their first paragraph.
+    steps=[]
+    for m in re.finditer(r'<h2 class="reveal"><span class="step-label">(.*?)</span>(.*?)</h2>\n((?:  <p>.*?</p>\n)?)',d["body"]):
+        para=re.sub(r"<[^>]+>","",m.group(3)).strip()
+        steps.append({"@type":"HowToStep","name":html_lib.unescape(m.group(2)),"text":html_lib.unescape(para)})
     schema=json.dumps({
       "@context":"https://schema.org","@type":"HowTo","name":d["h1"],
       "description":d["meta"],
-      "publisher":{"@type":"Organization","name":"The Guest Relations System"}
+      "step":steps,
+      "publisher":{"@type":"Organization","name":"The Guest Relations System","url":SITE}
     })
     img,alt=ART_IMG[slug]
     html=HEAD.format(title=d["title"],meta=d["meta"],site=SITE,slug=slug+".html",
@@ -458,7 +465,8 @@ notes="".join(f'''    <div class="note reveal">
       </a>
     </div>\n''' for s in order)
 hschema=json.dumps({"@context":"https://schema.org","@type":"WebSite",
-  "name":"The Guest Relations System","url":SITE})
+  "name":"The Guest Relations System","url":SITE,
+  "publisher":{"@type":"Organization","name":"The Guest Relations System","url":SITE}})
 home=HEAD.format(title="The Guest Relations System — Hospitality Scripts and Procedures",
  meta="A complete set of guest relations scripts and procedures for hotels, clubs, and restaurants. Handle no-shows, difficult guests, recovery, reviews, and recognition with a system your team can follow.",
  site=SITE,slug="",ogtype="website",schema=hschema,css=CSS,
