@@ -461,7 +461,7 @@ for slug,d in P.items():
     html+=mast()+ART.format(h1=d["h1"],lede1=d["lede1"],lede2=d["lede2"],body=d["body"],
                      takeaway=tk,cta_h=d["cta_h"],cta_p=d["cta_p"],related=rel,BUY=BUY,
                      img=img,alt=alt)
-    open(f"{OUT}/{slug}.html","w").write(html)
+    open(f"{OUT}/{slug}.html","w").write(html+"\n\n")
     print("wrote",slug)
 
 # ---- home ----
@@ -517,18 +517,18 @@ home+=mast(over=True, nav=False)+f'''<div class="hero-bg" aria-hidden="true"><im
 <figure class="bleed reveal"><img src="home-cta.jpg" alt="A misty stone garden path at dawn"></figure>
 <footer class="site-foot">The Guest Relations System<br>Written for hotels, clubs, and restaurants</footer>
 </body></html>'''
-open(f"{OUT}/index.html","w").write(home)
+open(f"{OUT}/index.html","w").write(home+"\n")
 print("wrote index")
 
 # sitemap + robots
 urls="".join(f"  <url><loc>{SITE}/{s}.html</loc></url>\n" for s in order)
 open(f"{OUT}/sitemap.xml","w").write(
- f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}/</loc></url>\n{urls}</urlset>\n')
-open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+ f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}/</loc></url>\n{urls}</urlset>\n\n')
+open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n\n")
 
 # GitHub Pages reads site/CNAME to serve the custom domain. Derived from SITE
 # so the two can never disagree; editing SITE alone is enough.
-open(f"{OUT}/CNAME","w").write(SITE.split("://",1)[1].rstrip("/")+"\n")
+open(f"{OUT}/CNAME","w").write(SITE.split("://",1)[1].rstrip("/")+"\n\n")
 print("wrote sitemap, robots")
 # Favicons: a quiet serif monogram on cream. Generated inside the build so
 # the deploy runner needs no extra tools; the ICO and PNG bytes are embedded.
