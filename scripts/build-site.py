@@ -6,9 +6,14 @@ SITE="https://theguestrelationssystem.com"
 # The Gumroad product link. Set this to the real URL once the product is
 # listed; every "Get the full pack" button on the site picks it up. While it
 # is "#" the buttons are dead, which is the one thing still outstanding.
-BUY="#"
+BUY="https://fazli37.gumroad.com/l/Guest-relations-system"
 
 CSS = """
+.spec{list-style:none;margin:2rem auto 1rem;max-width:30rem;text-align:center;color:var(--body);font-size:15px;line-height:2}
+.spec li:first-child{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--ink);margin-bottom:.6rem}
+.specnote{font-size:15px;color:var(--muted);max-width:32rem;margin:0 auto 1.5rem}
+.author{padding-top:0}
+
 :root{color-scheme:only light;
   --paper:#f2ede5;--ink:#2b2823;--body:#4c4841;--muted:#746f64;--faint:#999286;--line:#ddd6c8;
 }
@@ -281,7 +286,7 @@ b  = sec("Before they arrive","Confirm, do not just remind",[
  "A guest who is no longer coming will often tell you now, while you can still fill the space. That single reply is worth more than any fee."])
 b += sec("On the day","Hold the window, then release it",[
  "Decide in advance how long you hold a booking past its start time. Fifteen minutes is common for a table, longer for a room. The point is that the number is agreed before the moment arrives, so no one is improvising while other guests wait.",
- "During that window, try to reach them once, warmly. Something has usually gone wrong on their side, and a call often turns a no-show back into a late arrival. Mention the hold window in that message, so the welcome stays warm but the limit is clear.",
+ "During that window, try to reach them once, warmly. Something has usually gone wrong on their side, and a call or message often turns a no-show back into a late arrival. Mention the hold window when you reach out, so the welcome stays warm but the limit is clear.",
  "SCRIPT:Hello [Name], we have your table ready and wanted to check you are on your way. We hold tables for [hold window] after the reservation time, so please let us know when to expect you.",
  "If the window passes with no answer, release the space. You have done the considerate thing, and holding it longer only punishes the guests who did turn up."])
 b += sec("Afterwards","Follow up without blame",[
@@ -300,11 +305,11 @@ P["no-show-guests"]=dict(
  body=b,
  takeaway=["Ask for a reply the day before, not just a reminder.",
            "Agree your hold window in advance so nobody improvises.",
-           "Call once, warmly, before you release the space.",
+           "Reach out once, warmly, before you release the space.",
            "Follow up the next day without a hint of blame.",
            "Record it, because the pattern matters more than the night."],
  cta_h="This is one of 39 templates.",
- cta_p="The no-show process above is drawn from the Guest Relations System, the full library of 39 ready to edit guest messages you can drop straight into your venue.",
+ cta_p="The no-show process above is drawn from the Guest Relations System, the full library of 39 guest messages to adapt and send.",
  nav="How to handle a guest no-show")
 
 # ---- difficult ----
@@ -333,7 +338,7 @@ P["difficult-guest"]=dict(
            "Match what you offer to the size of the mistake.",
            "Note the pattern, then let the night go."],
  cta_h="This is one of 39 templates.",
- cta_p="The process above is drawn from the Guest Relations System, the full library of 39 ready to edit guest messages you can drop straight into your venue.",
+ cta_p="The process above is drawn from the Guest Relations System, the full library of 39 guest messages to adapt and send.",
  nav="How to handle a difficult guest")
 
 # ---- recovery ----
@@ -362,7 +367,7 @@ P["service-recovery"]=dict(
            "Set the tiers in advance so staff can act without a manager.",
            "Record it, because repeats point at your operation, not the guest."],
  cta_h="This is one of 39 templates.",
- cta_p="The recovery process above is drawn from the Guest Relations System, the full library of 39 ready to edit guest messages you can drop straight into your venue.",
+ cta_p="The recovery process above is drawn from the Guest Relations System, the full library of 39 guest messages to adapt and send.",
  nav="How to recover a guest after something goes wrong")
 
 # ---- review ----
@@ -391,7 +396,7 @@ P["reply-to-bad-review"]=dict(
            "Report only what is abusive or clearly fake.",
            "Three reviews about the same thing is data, so fix the cause."],
  cta_h="This is one of 39 templates.",
- cta_p="The full library includes reply templates for every kind of review, good and bad. They are part of the 39 ready to edit guest messages in the Guest Relations System.",
+ cta_p="The full library includes reply templates for every kind of review, good and bad. They are part of the 39 guest messages to adapt and send in the Guest Relations System.",
  nav="How to reply to a bad Google review")
 
 # ---- recognition ----
@@ -420,7 +425,7 @@ P["guest-recognition"]=dict(
            "Flag birthdays and anniversaries in advance, never on the night.",
            "Recognition buys attachment where discounts only buy visits."],
  cta_h="This is one of 39 templates.",
- cta_p="The full library includes the recognition and occasion messages in full. They are part of the 39 ready to edit guest messages in the Guest Relations System.",
+ cta_p="The full library includes the recognition and occasion messages in full. They are part of the 39 guest messages to adapt and send in the Guest Relations System.",
  nav="How to remember your regulars")
 
 import json
@@ -476,8 +481,22 @@ home+=mast(over=True, nav=False)+f'''<div class="hero-bg" aria-hidden="true"><im
 <section class="end-note" id="system">
   <p class="eyebrow">The complete system</p>
   <h2>39 templates. One download.</h2>
-  <p>Everything above is a small taste. The full library covers bookings and no-shows, recovery, review replies, recognition and special occasions, VIP and concierge outreach, and the difficult messages: 39 ready to edit templates to drop straight into your venue.</p>
+  <p>Everything above is a small taste. The full library covers bookings and no-shows, recovery, review replies, recognition and special occasions, VIP and concierge outreach, and the difficult messages: 39 templates to adapt and send.</p>
+  <ul class="spec">
+    <li>US$28 &middot; one PDF &middot; 49 pages</li>
+    <li>Before they arrive &middot; 12 messages</li>
+    <li>The welcome &middot; 3</li>
+    <li>During their stay &middot; 2</li>
+    <li>When something goes wrong &middot; 8</li>
+    <li>After they leave &middot; 10, including every kind of review reply</li>
+    <li>Coming back &middot; 4</li>
+  </ul>
+  <p class="specnote">A PDF only, with no Word file. Each message is plain text you can copy into email, WhatsApp or SMS; copying from a PDF brings line breaks, so you tidy those. Square brackets mark the details you fill in. The file is yours to adapt and use inside your own venue.</p>
   <a class="tlink" href="{BUY}">Get the full pack</a>
+</section>
+<section class="end-note author" id="author">
+  <p class="eyebrow">Who wrote it</p>
+  <p>I have spent years in guest relations in Singapore. Most recently I led the guest relations team at a beach club and helped set up the department. These messages come from large seatings across restaurants, clubs and big events.</p>
 </section>
 <figure class="bleed reveal"><img src="home-cta.jpg" alt="A misty stone garden path at dawn"></figure>
 <footer class="site-foot">The Guest Relations System<br>Written for hotels, clubs, and restaurants</footer>
