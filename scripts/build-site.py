@@ -430,6 +430,18 @@ P["guest-recognition"]=dict(
 
 import json, re
 import html as html_lib
+PUBLISHED="2026-11-29"
+MODIFIED="2026-12-03"
+ORG_ID=SITE+"/#organization"
+PERSON_ID=SITE+"/#author"
+ORG={"@type":"Organization","@id":ORG_ID,"name":"The Guest Relations System","url":SITE,
+  "logo":{"@type":"ImageObject","url":SITE+"/apple-touch-icon.png","width":180,"height":180},
+  "email":"hello@theguestrelationssystem.com","founder":{"@id":PERSON_ID}}
+PERSON={"@type":"Person","@id":PERSON_ID,"name":"Filan Pearson","url":SITE+"/#author",
+  "jobTitle":"Guest relations professional, Singapore",
+  "sameAs":["https://www.linkedin.com/in/fazliyusri","https://www.instagram.com/filan.pearson/"]}
+ORG_REF={"@id":ORG_ID}
+PERSON_REF={"@id":PERSON_ID}
 order=list(P.keys())
 for slug,d in P.items():
     others=[s for s in order if s!=slug][:3]
@@ -446,13 +458,18 @@ for slug,d in P.items():
         {"@type":"HowTo","name":d["h1"],
          "description":d["meta"],
          "step":steps,
-         "publisher":{"@type":"Organization","name":"The Guest Relations System","url":SITE}},
+         "publisher":ORG_REF},
         {"@type":"Article","headline":d["h1"],
          "description":d["meta"],
          "image":SITE+"/"+img,
+         "datePublished":PUBLISHED,"dateModified":MODIFIED,
          "mainEntityOfPage":SITE+"/"+slug+".html",
-         "author":{"@type":"Organization","name":"The Guest Relations System","url":SITE},
-         "publisher":{"@type":"Organization","name":"The Guest Relations System","url":SITE}}
+         "author":PERSON_REF,
+         "publisher":ORG_REF},
+        {"@type":"BreadcrumbList","itemListElement":[
+          {"@type":"ListItem","position":1,"name":"The Guest Relations System","item":SITE+"/"},
+          {"@type":"ListItem","position":2,"name":d["h1"],"item":SITE+"/"+slug+".html"}]},
+        ORG, PERSON
       ]
     })
     html=HEAD.format(title=d["title"],meta=d["meta"],site=SITE,slug=slug+".html",
@@ -472,9 +489,16 @@ notes="".join(f'''    <div class="note reveal">
         <span class="tlink">Read more</span>
       </a>
     </div>\n''' for s in order)
-hschema=json.dumps({"@context":"https://schema.org","@type":"WebSite",
-  "name":"The Guest Relations System","url":SITE,
-  "publisher":{"@type":"Organization","name":"The Guest Relations System","url":SITE}})
+PRODUCT={"@type":"Product","@id":SITE+"/#product","name":"The Guest Relations System",
+  "description":"39 ready-to-edit guest messages for hotels, clubs and restaurants, in a 49-page PDF arranged as a guest journey: bookings and no-shows, recovery, review replies, recognition and special occasions.",
+  "image":SITE+"/og-card.jpg","brand":ORG_REF,"url":SITE+"/",
+  "offers":{"@type":"Offer","url":BUY,"price":"28.00","priceCurrency":"USD",
+    "availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition",
+    "seller":ORG_REF,
+    "hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"SG","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"}}}
+hschema=json.dumps({"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","@id":SITE+"/#website","name":"The Guest Relations System","url":SITE,"publisher":ORG_REF},
+  ORG, PERSON, PRODUCT]})
 home=HEAD.format(title="The Guest Relations System — Hospitality Scripts and Procedures",
  meta="A complete set of guest relations scripts and procedures for hotels, clubs, and restaurants. Handle no-shows, difficult guests, recovery, reviews, and recognition with a system your team can follow.",
  site=SITE,slug="",ogtype="website",schema=hschema,css=CSS,
@@ -517,13 +541,13 @@ home+=mast(over=True, nav=False)+f'''<div class="hero-bg" aria-hidden="true"><im
 <figure class="bleed reveal"><img src="home-cta.jpg" alt="A misty stone garden path at dawn"></figure>
 <footer class="site-foot">The Guest Relations System<br>Written for hotels, clubs, and restaurants</footer>
 </body></html>'''
-open(f"{OUT}/index.html","w").write(home)
+open(f"{OUT}/index.html","w").write(home+"\n")
 print("wrote index")
 
 # sitemap + robots
-urls="".join(f"  <url><loc>{SITE}/{s}.html</loc></url>\n" for s in order)
+urls="".join(f"  <url><loc>{SITE}/{s}.html</loc><lastmod>{MODIFIED}</lastmod></url>\n" for s in order)
 open(f"{OUT}/sitemap.xml","w").write(
- f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}/</loc></url>\n{urls}</urlset>\n')
+ f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}/</loc><lastmod>{MODIFIED}</lastmod></url>\n{urls}</urlset>\n')
 open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
 # GitHub Pages reads site/CNAME to serve the custom domain. Derived from SITE
